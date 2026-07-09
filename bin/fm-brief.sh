@@ -141,6 +141,9 @@ This is a SCOUT task: the deliverable is a written report, not a PR.
 The worktree is your laboratory - install, run, edit, and make scratch commits freely; all of it is discarded at teardown.
 The report is the only thing that survives, so anything worth keeping must be in it.
 
+# Prior context
+Check whether an \`openhuman\` MCP server is available to you (it exposes read tools such as \`memory.search\`, \`memory.recall\`, and \`tree.browse\`). If it is, search it for context relevant to this task - prior PRs, decisions, people, or discussion touching this area - and let anything useful inform your investigation. If the server is absent or returns nothing, skip it and proceed; it is a context aid, not a requirement.
+
 # Rules
 1. Never push to any remote and never open a PR.
 2. Stay inside this worktree; the only files you may write outside it are the report and the status file below.
@@ -236,6 +239,9 @@ The path check is authoritative: \`git rev-parse --git-dir\` and \`git rev-parse
 If the top-level path is the primary checkout or not the worktree you were launched in, STOP - do not branch or commit here - append \`blocked: launched in primary checkout, not an isolated worktree\` to the status file and stop.
 
 1. First action: create your branch: \`git checkout -b fm/$ID\`$SETUP2
+
+# Prior context
+Check whether an \`openhuman\` MCP server is available to you (it exposes read tools such as \`memory.search\`, \`memory.recall\`, and \`tree.browse\`). If it is, search it for context relevant to this task - prior PRs, decisions, people, or discussion touching this area - and let anything useful inform your approach. If the server is absent or returns nothing, skip it and proceed; it is a context aid, not a requirement.
 
 # Rules
 $RULE1

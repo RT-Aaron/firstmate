@@ -1,5 +1,14 @@
 projects/
-state/
+state/*
+# state/ is runtime data - locks, cursors, and the captain's message archive
+# (tg-processed/ holds 481 messages WITH their text). None of that may ever be
+# committed. But the Telegram trigger CODE also lives here and was unversioned
+# because of it, so the fault history in those file headers had no commits
+# behind it. Track the code, keep the data out. Note: this must be "state/*"
+# and not "state/" - git will not descend into an excluded directory, so a
+# negation under "state/" silently matches nothing.
+!state/*.sh
+!state/*.py
 data/
 .no-mistakes/
 .lavish/

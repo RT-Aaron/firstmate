@@ -3,7 +3,7 @@
 # Run as a harness-tracked background task: its completion IS the ping.
 set -u
 ENVF=$HOME/.config/fm-telegram.env
-FM=/home/aaron/Github/firstmate
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 [ -f "$ENVF" ] || exit 0
 set -a; . "$ENVF"; set +a
 [ -n "${TG_TOKEN:-}" ] || exit 0

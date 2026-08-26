@@ -2,7 +2,7 @@
 # Send the captain a crew digest on Telegram, ONLY when something changed.
 # Sending the same text on a timer is noise; silence when nothing moved is right.
 set -u
-FM=/home/aaron/Github/firstmate
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 SNAP=$FM/state/.tg-digest.last
 NOW=$(mktemp)
 for m in "$FM"/state/*.meta; do

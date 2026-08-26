@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Send the captain a crew digest ONLY when something has actually changed.
 # Sending the same text on a timer is noise; silence when nothing moved is correct.
-FM=/home/aaron/Github/firstmate
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 SNAP=$FM/state/.wa-digest.last
 NOW=$(mktemp)
 for m in "$FM"/state/*.meta; do

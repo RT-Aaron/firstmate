@@ -27,9 +27,10 @@
 # agent could send. Assertions were not good enough; this records EVERY attempt
 # with its caller so the question "is something else sending?" is answered by
 # evidence rather than by firstmate's opinion.
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 {
   printf '%s pid=%s ppid=%s cwd=%s outcome=' "$(date -Is)" "$$" "$PPID" "$(pwd -P 2>/dev/null)"
-} >> /home/aaron/Github/firstmate/state/.tg-send-calls.log 2>/dev/null
+} >> $FM/state/.tg-send-calls.log 2>/dev/null
 
 # CONTENT DEDUPE, added 2026-08-23 after four failed diagnoses.
 # The captain kept receiving two replies per question. It was not the retry, not
@@ -44,7 +45,7 @@
 # the identity-based guards did not. Ack ("...") is exempt - it is meant to
 # repeat, and it is deduped by its own per-message acked flag.
 if [ -z "${FM_TG_ACK:-}" ] && [ "${1:-}" != "--file" ]; then
-  _fmtg_seen=/home/aaron/Github/firstmate/state/.tg-sent-hashes
+  _fmtg_seen=$FM/state/.tg-sent-hashes
   _fmtg_win=${FM_TG_DEDUPE_SECS:-90}
   _fmtg_h=$(printf '%s' "${1:-}" | sha256sum | cut -c1-32)
   _fmtg_now=$(date +%s)
@@ -52,7 +53,7 @@ if [ -z "${FM_TG_ACK:-}" ] && [ "${1:-}" != "--file" ]; then
     while IFS=' ' read -r _ts _h; do
       [ "$_h" = "$_fmtg_h" ] || continue
       if [ $(( _fmtg_now - _ts )) -lt "$_fmtg_win" ]; then
-        echo "DUPLICATE-SUPPRESSED" >> /home/aaron/Github/firstmate/state/.tg-send-calls.log 2>/dev/null
+        echo "DUPLICATE-SUPPRESSED" >> $FM/state/.tg-send-calls.log 2>/dev/null
         echo "fm-tg-send: duplicate suppressed (same text sent $(( _fmtg_now - _ts ))s ago)" >&2
         exit 0
       fi
@@ -68,10 +69,10 @@ else
   _fmtg_cwd=$(pwd -P 2>/dev/null || echo "")
   case "$_fmtg_cwd" in
     "$HOME"/.no-mistakes/*|"$HOME"/.treehouse/*)
-      echo "REFUSED-crew" >> /home/aaron/Github/firstmate/state/.tg-send-calls.log 2>/dev/null
+      echo "REFUSED-crew" >> $FM/state/.tg-send-calls.log 2>/dev/null
       echo "fm-tg-send: REFUSED - crewmates must not contact the captain." >&2
       echo "  You are in a crew worktree. Report through your status file:" >&2
-      echo "    echo 'done: <one line>' >> /home/aaron/Github/firstmate/state/<your-task-id>.status" >&2
+      echo "    echo 'done: <one line>' >> $FM/state/<your-task-id>.status" >&2
       echo "  firstmate relays everything to the captain." >&2
       exit 3
       ;;
@@ -82,9 +83,9 @@ else
   # he ended up getting two replies to every question. A deny-list only blocks
   # the places you remembered. Only the firstmate home may send.
   case "$_fmtg_cwd" in
-    /home/aaron/Github/firstmate|/home/aaron/Github/firstmate/*) : ;;
+    $FM|$FM/*) : ;;
     *)
-      echo "REFUSED-not-home" >> /home/aaron/Github/firstmate/state/.tg-send-calls.log 2>/dev/null
+      echo "REFUSED-not-home" >> $FM/state/.tg-send-calls.log 2>/dev/null
       echo "fm-tg-send: REFUSED - only the firstmate primary may contact the captain." >&2
       echo "  cwd=$_fmtg_cwd is not the firstmate home." >&2
       exit 3
@@ -155,8 +156,8 @@ if [ "${1:-}" = "--file" ]; then
   printf '%s' "$resp" | check || exit 1
   if [ -z "${FM_TG_ACK:-}" ]; then
   # A real reply: stamp it, and retire the inbox messages it answers.
-  touch /home/aaron/Github/firstmate/state/.tg-last-sent
-  python3 /home/aaron/Github/firstmate/state/fm-tg-archive.py 2>/dev/null || true
+  touch $FM/state/.tg-last-sent
+  python3 $FM/state/fm-tg-archive.py 2>/dev/null || true
 fi
   echo sent
   exit 0
@@ -233,7 +234,7 @@ for p in "${PARTS[@]}"; do
 done
 if [ -z "${FM_TG_ACK:-}" ]; then
   # A real reply: stamp it, and retire the inbox messages it answers.
-  touch /home/aaron/Github/firstmate/state/.tg-last-sent
-  python3 /home/aaron/Github/firstmate/state/fm-tg-archive.py 2>/dev/null || true
+  touch $FM/state/.tg-last-sent
+  python3 $FM/state/fm-tg-archive.py 2>/dev/null || true
 fi
 echo "sent ($n part(s))"

@@ -13,7 +13,7 @@ FM_TG_ACK=1, which skips this entirely.
 """
 import glob, json, os, time
 
-FM = "/home/aaron/Github/firstmate"
+FM = os.environ.get("FM_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 inbox, done = FM + "/state/tg-inbox", FM + "/state/tg-processed"
 os.makedirs(done, exist_ok=True)
 n = 0

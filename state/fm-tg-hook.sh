@@ -12,10 +12,10 @@
 # registered globally in ~/.claude/settings.json, so without this every crew
 # session ran them too - draining his inbox into a crew, answering him directly, and
 # racing other sessions for the same message.
-/home/aaron/Github/firstmate/state/fm-tg-isfirstmate.sh || exit 0
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+$FM/state/fm-tg-isfirstmate.sh || exit 0
 
 set -u
-FM=/home/aaron/Github/firstmate
 IN="$FM/state/tg-inbox"
 DONE="$FM/state/tg-processed"
 mkdir -p "$IN" "$DONE"

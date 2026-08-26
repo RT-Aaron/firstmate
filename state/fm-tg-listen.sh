@@ -19,7 +19,7 @@
 # Run it detached; it never exits on its own.
 set -u
 
-FM=/home/aaron/Github/firstmate
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 ENVF=$HOME/.config/fm-telegram.env
 IN=$FM/state/tg-inbox
 OFF=$FM/state/.tg-offset
@@ -109,7 +109,7 @@ while :; do
       "https://api.telegram.org/bot$TG_TOKEN/getUpdates?offset=$offset&timeout=25" 2>/dev/null)
   [ -n "$resp" ] || { sleep 1; continue; }
 
-  printf '%s' "$resp" | IN="$IN" OFF="$OFF" python3 -c '
+  printf '%s' "$resp" | IN="$IN" OFF="$OFF" FM="$FM" python3 -c '
 import json, os, subprocess, sys
 try:
     d = json.load(sys.stdin)
@@ -140,7 +140,7 @@ for u in res:
     # written, not stapled to the front of a late reply.
     try:
         subprocess.run(
-            ["/home/aaron/Github/firstmate/state/fm-tg-ack.sh", str(uid)],
+            [os.environ["FM"] + "/state/fm-tg-ack.sh", str(uid)],
             timeout=30, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         rec.pop("acked", None)

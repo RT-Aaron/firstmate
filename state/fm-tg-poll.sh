@@ -10,7 +10,7 @@
 # exactly when he messages. The listener runs always, so arrival triggers
 # directly instead of waiting for a poll cycle.
 set -u
-FM=/home/aaron/Github/firstmate
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 IN=$FM/state/tg-inbox
 
 # Self-heal: no-ops instantly if a listener already holds the lock.

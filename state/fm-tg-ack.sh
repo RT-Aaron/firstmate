@@ -17,7 +17,7 @@
 #   - always exits 0; an ack must never break the delivery path that called it
 set -u
 
-FM=/home/aaron/Github/firstmate
+FM=${FM_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 uid="${1:-}"
 [ -n "$uid" ] || exit 0
 

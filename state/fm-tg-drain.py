@@ -15,6 +15,7 @@ import glob
 import json
 import os
 import sys
+FM = os.environ.get("FM_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 inbox, done = sys.argv[1], sys.argv[2]
 os.makedirs(done, exist_ok=True)
@@ -67,7 +68,7 @@ if not out:
 # against the last SEND and refuses to let the turn end quietly if a reply
 # never went out. Mechanical, not remembered - the captain's instruction.
 try:
-    open("/home/aaron/Github/firstmate/state/.tg-last-surfaced", "w").close()
+    open(FM + "/state/.tg-last-surfaced", "w").close()
 except Exception:
     pass
 
@@ -85,7 +86,7 @@ if first_surface:
         # right moment), this call is a no-op rather than a second ping.
         for _uid in acked_ids:
             subprocess.run(
-                ["/home/aaron/Github/firstmate/state/fm-tg-ack.sh", str(_uid)],
+                [FM + "/state/fm-tg-ack.sh", str(_uid)],
                 timeout=30, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
